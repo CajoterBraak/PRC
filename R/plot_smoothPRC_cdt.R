@@ -142,7 +142,6 @@ plot_smoothPRC_cdt <- function(object,
       PRCsmooth = flip * newdat1$ypred,
       Treatment = factor(newdat1$dose)
     )
-
     levels(smooth_prc_df2$Treatment) <-
       levels(object$model$data$Treatment)
     }
