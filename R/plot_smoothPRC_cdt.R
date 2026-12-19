@@ -44,7 +44,7 @@ plot_smoothPRC_cdt <- function(object,
   if (is.null(mod_prc) && inherits(object, "powerEig")) with_classical_lines <- FALSE
   # sampled time points only-----
   if(is.logical(flip)) flip <- ifelse(flip, -1, 1)
-  if (is.null(mod_prc) && inherits(object, "powerSVD"))
+  if (with_classical_lines && is.null(mod_prc) && inherits(object, "powerSVD"))
     suppressMessages(
       mod_prc <- PRC::doPRC(
         object$Y ~ Treatment:Time + Condition(Time),
