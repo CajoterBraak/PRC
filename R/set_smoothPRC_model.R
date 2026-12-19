@@ -160,8 +160,9 @@ set_smoothPRC_model <-
       datI <- as.data.frame(datI)
       idsl <- 1:(nlevels(data$Treatment)-1)
       names(datI) <- paste0("D", idsl)
-      tmax <- max(data$time)
-      rtchar <- paste0("c(",0,",",tmax,")" )
+      trange <- range(data$time)
+      trange[1]<- min(c(trange[1], 0))
+      rtchar <- paste0("c(",trange[1],",",trange[2],")" )
       if(!is.null(splineH0) && is.null(spline)){
         spline <- paste0("~spl1D(time, nseg =",
                       nseg["time"],", xlim =", rtchar,", degree =", degree[1],", pord = ", pord,")")
