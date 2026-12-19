@@ -160,11 +160,13 @@ set_smoothPRC_model <-
       datI <- as.data.frame(datI)
       idsl <- 1:(nlevels(data$Treatment)-1)
       names(datI) <- paste0("D", idsl)
+      tmax <- max(data$time)
+      rtchar <- paste0("c(",0,",",tmax,")" )
       if(!is.null(splineH0) && is.null(spline)){
         spline <- paste0("~spl1D(time, nseg =",
-                      nseg["time"],", degree =", degree[1],", pord = ", pord,")")
+                      nseg["time"],", xlim =", rtchar,", degree =", degree[1],", pord = ", pord,")")
         txt<-  paste("spl1D(D",idsl,", nseg=",
-                      nseg["time"],", degree =", degree[1],", pord =", pord,")",
+                      nseg["time"],", xlim =", rtchar,", degree =", degree[1],", pord =", pord,")",
                       collapse = "+",sep ="")
         spline <- as.formula(paste0(spline,"+",txt))
       }
@@ -320,7 +322,7 @@ update_fit_state.LMMsolve<- function(object, state = NULL)
     theta_stable <- dtheta < 1e-3
 
     if (theta_stable) {
-
+      #if(update_counter %% 2 == 0)print("stable")
       maxit <- 3
       tolerance <- 1e-1
 
@@ -330,7 +332,6 @@ update_fit_state.LMMsolve<- function(object, state = NULL)
       tolerance <- 1e-4
 
     } else {
-
       maxit <- 5
       tolerance <- 1e-2
 
