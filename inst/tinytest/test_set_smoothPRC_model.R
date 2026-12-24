@@ -71,10 +71,11 @@ expect_error(smoothPRC(pyrifos, model = modelS),
 modelS <- set_smoothPRC_model(nseg =c(time = 5, dose = 7), treatment.coding = "qual", data = Design)
 
 expect_equal(modelS$spline,
-             ~spl1D(time, nseg = 5, degree = 3, pord = 2) + spl1D(D1, nseg = 5,
-              degree = 3, pord = 2) + spl1D(D2, nseg = 5, degree = 3, pord = 2) +
-              spl1D(D3, nseg = 5, degree = 3, pord = 2) + spl1D(D4, nseg = 5,
-              degree = 3, pord = 2)
+             ~spl1D(time, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
+                spl1D(D1, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
+                spl1D(D2, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
+                spl1D(D3, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
+                spl1D(D4, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2)
              )
 
 expect_equal(modelS$splineH0,~spl1D(time, nseg = 5, degree = 3, pord = 2))
