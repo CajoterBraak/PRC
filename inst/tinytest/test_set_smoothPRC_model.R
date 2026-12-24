@@ -42,10 +42,11 @@ modelS <- set_smoothPRC_model(data = Design, treatment.coding = "qual",
 
 
 expect_equal(modelS$spline,
-             ~spl1D(time, nseg = 7, degree = 3, pord = 1) + spl1D(D1, nseg = 7,
-             degree = 3, pord = 1) + spl1D(D2, nseg = 7, degree = 3, pord = 1) +
-             spl1D(D3, nseg = 7, degree = 3, pord = 1) + spl1D(D4, nseg = 7,
-                                                        degree = 3, pord = 1)
+             ~spl1D(time, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1) +
+                spl1D(D1, nseg = 7, xlim = c(0, 24),  degree = 3, pord = 1) +
+                spl1D(D2, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1) +
+                spl1D(D3, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1) +
+                spl1D(D4, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1)
 
     )
 
