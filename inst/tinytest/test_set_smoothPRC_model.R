@@ -25,10 +25,11 @@ expect_equal(modelS$splineH0,~spl1D(time, nseg = 6, degree = 3, pord = 2))
 modelS <- set_smoothPRC_model(treatment.coding = "quali", data = Design)
 
 expect_equal(modelS$spline,
-             ~spl1D(time, nseg = 6, degree = 3, pord = 2) + spl1D(D1, nseg = 6,
-             degree = 3, pord = 2) + spl1D(D2, nseg = 6, degree = 3, pord = 2) +
-              spl1D(D3, nseg = 6, degree = 3, pord = 2) + spl1D(D4, nseg = 6,
-              degree = 3, pord = 2)
+             ~spl1D(time, nseg = 6, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D1, nseg = 6, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D2, nseg = 6, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D3, nseg = 6, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D4, nseg = 6, xlim = c(-4, 24), degree = 3, pord = 2)
              )
 expect_equal(modelS$splineH0,~spl1D(time, nseg = 6, degree = 3, pord = 2))
 
@@ -42,11 +43,11 @@ modelS <- set_smoothPRC_model(data = Design, treatment.coding = "qual",
 
 
 expect_equal(modelS$spline,
-             ~spl1D(time, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1) +
-                spl1D(D1, nseg = 7, xlim = c(0, 24),  degree = 3, pord = 1) +
-                spl1D(D2, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1) +
-                spl1D(D3, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1) +
-                spl1D(D4, nseg = 7, xlim = c(0, 24), degree = 3, pord = 1)
+             ~spl1D(time, nseg = 7, xlim = c(-4, 24), degree = 3, pord = 1) +
+               spl1D(D1, nseg = 7, xlim = c(-4, 24), degree = 3, pord = 1) +
+               spl1D(D2, nseg = 7, xlim = c(-4, 24), degree = 3, pord = 1) +
+               spl1D(D3, nseg = 7, xlim = c(-4, 24), degree = 3, pord = 1) +
+               spl1D(D4, nseg = 7, xlim = c(-4, 24), degree = 3, pord = 1)
 
     )
 
@@ -68,15 +69,16 @@ expect_equal(modelS$splineH0,~x2)
 expect_error(smoothPRC(pyrifos, model = modelS),
              "spline should be a formula of form ")
 
+
 modelS <- set_smoothPRC_model(nseg =c(time = 5, dose = 7), treatment.coding = "qual", data = Design)
 
 expect_equal(modelS$spline,
-             ~spl1D(time, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
-                spl1D(D1, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
-                spl1D(D2, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
-                spl1D(D3, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2) +
-                spl1D(D4, nseg = 5, xlim = c(0, 24), degree = 3, pord = 2)
-             )
+             ~spl1D(time, nseg = 5, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D1, nseg = 5, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D2, nseg = 5, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D3, nseg = 5, xlim = c(-4, 24), degree = 3, pord = 2) +
+               spl1D(D4, nseg = 5, xlim = c(-4, 24), degree = 3, pord = 2)
+)
 
 expect_equal(modelS$splineH0,~spl1D(time, nseg = 5, degree = 3, pord = 2))
 
