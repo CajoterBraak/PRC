@@ -31,8 +31,9 @@ Should be of the form "~ spl1D()", ~ spl2D()" or "~spl3D()".
 Generalized Additive Models (GAMs) can also be used,
 for example "~ spl1D() + spl2D()".Default: \code{NULL}, resulting
 in "~spl2D(time, dose, nseg = c(6, 6), degree = 3, pord = 2)" when
-\code{treatment.coding} is \code{TRUE}
- and in, \emph{e.g.}
+\code{treatment.coding} is \code{quantitative}, and, when
+\code{treatment.coding} is \code{qualitative},
+ in \emph{e.g.}
 \preformatted{
 spl1D(time, nseg = 6, degree = 3, pord = 2) +
 spl1D(D1,   nseg = 6, degree = 3, pord = 2) +
@@ -78,8 +79,7 @@ Default \code{"quantitative"} for a quantitative
 analysis using a 2d spline in \code{time} and \code{dose}.
 Set \code{treatment.coding ="qualitative"} for a qualitative analysis in
 in which the default spline model is replaced by one
-containing 1d splines,
-one 1d-spline for each level of the factor \code{Treatment}.}
+containing a sum of 1d splines. See argument \code{spline}.}
 
 \item{pord}{integer for the difference order of the
 spline penalty.
